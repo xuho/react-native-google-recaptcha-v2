@@ -1,11 +1,12 @@
 
+
 ## react-native-google-recaptcha-v2
 ## Implement Google recaptcha v2 in React Native (both Android an iOS)
 
 
 ## Add it to your project
 
-1. Insall package
+1. Install package
 - Using NPM
    `npm install react-native-google-recaptcha-v2` 
 - Using Yarn
