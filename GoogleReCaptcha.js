@@ -84,7 +84,16 @@ const GoogleReCaptcha = ({ onMessage, siteKey, style, url, languageCode, cancelB
 		<WebView
 			originWhitelist={['*']}
 			mixedContentMode={'always'}
-			onMessage={onMessage}
+			onMessage={event => {
+				// The WebView message event is a pooled synthetic event (see
+				// https://reactjs.org/docs/legacy-event-pooling.html), so its props
+				// are only readable synchronously. Capture the payload here and pass
+				// a plain object so the token can be read safely on iOS.
+				const data = event && event.nativeEvent && event.nativeEvent.data;
+				if (typeof onMessage === 'function') {
+					onMessage({ nativeEvent: { data } });
+				}
+			}}
 			javaScriptEnabled
 			injectedJavaScript={patchPostMessageJsCode}
 			automaticallyAdjustContentInsets
